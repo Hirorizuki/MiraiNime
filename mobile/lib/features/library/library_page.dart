@@ -52,7 +52,7 @@ class _LibraryGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<List>>(
+    return FutureBuilder <List>>(
       future: loader(),
       builder: (context, snap) {
         if (snap.connectionState == ConnectionState.waiting) {
