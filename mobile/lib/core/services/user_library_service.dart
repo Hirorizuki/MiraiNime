@@ -6,14 +6,14 @@ class UserLibraryService {
   String? get _uid => _db.auth.currentUser?.id;
 
   // --- Watchlist ---
-  Future<List>> getWatchlist() async {
+  Future<List<Map<String, dynamic>>> getWatchlist() async {
     if (_uid == null) return [];
     final rows = await _db
         .from('watchlist')
         .select()
         .eq('user_id', _uid!)
         .order('added_at', ascending: false);
-    return List>.from(rows);
+    return List<Map<String, dynamic>>.from(rows);
   }
 
   Future<bool> isInWatchlist(String movieId) async {
@@ -49,14 +49,14 @@ class UserLibraryService {
   }
 
   // --- Favorites ---
-  Future<List>> getFavorites() async {
+  Future<List<Map<String, dynamic>>> getFavorites() async {
     if (_uid == null) return [];
     final rows = await _db
         .from('favorites')
         .select()
         .eq('user_id', _uid!)
         .order('added_at', ascending: false);
-    return List>.from(rows);
+    return List<Map<String, dynamic>>.from(rows);
   }
 
   Future<bool> isFavorite(String movieId) async {
@@ -90,14 +90,14 @@ class UserLibraryService {
   }
 
   // --- Watch History (Resume Watching) ---
-  Future<List>> getHistory() async {
+  Future<List<Map<String, dynamic>>> getHistory() async {
     if (_uid == null) return [];
     final rows = await _db
         .from('watch_history')
         .select()
         .eq('user_id', _uid!)
         .order('updated_at', ascending: false);
-    return List>.from(rows);
+    return List<Map<String, dynamic>>.from(rows);
   }
 
   Future<void> saveProgress({
@@ -124,7 +124,7 @@ class UserLibraryService {
   }
 
   // --- User Settings ---
-  Future> getSettings() async {
+  Future<Map<String, dynamic>> getSettings() async {
     if (_uid == null) {
       return {'default_quality': '720p', 'auto_next': true, 'data_saver': false};
     }
