@@ -46,13 +46,13 @@ class _LibraryPageState extends State<LibraryPage> {
 }
 
 class _LibraryGrid extends StatelessWidget {
-  final Future<List>> Function() loader;
+  final Future<List<Map<String, dynamic>>> Function() loader;
 
   const _LibraryGrid({required this.loader});
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder <List>>(
+    return FutureBuilder<List<Map<String, dynamic>>>(
       future: loader(),
       builder: (context, snap) {
         if (snap.connectionState == ConnectionState.waiting) {
