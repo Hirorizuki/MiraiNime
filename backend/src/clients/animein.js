@@ -12,6 +12,14 @@ const CONFIG = {
 
 const DAYS = ['MINGGU', 'SENIN', 'SELASA', 'RABU', 'KAMIS', 'JUMAT', 'SABTU'];
 
+export function setTimeoutMs(ms) {
+  const n = Number(ms);
+  if (Number.isFinite(n) && n > 0) {
+    CONFIG.timeout = n;
+  }
+  return CONFIG.timeout;
+}
+
 export class AnimeinError extends Error {
   constructor(code, message, status = null, data = null) {
     super(message || code || 'AnimeinError');
@@ -222,6 +230,7 @@ export const movieDetail = movie;
 export const episodeList = episodes;
 
 export default {
+  setTimeoutMs,
   AnimeinError,
   home,
   search,
