@@ -13,9 +13,21 @@ class AppConfig {
   static const String assetBaseUrl = 'https://xyz-api.animein.net';
 
   static String resolveAssetUrl(String? path) {
-    if (path == null || path.isEmpty) return '';
-    if (path.startsWith('http://') || path.startsWith('https://')) return path;
-    final clean = path.replaceFirst(RegExp(r'^/+'), '');
-    return '$assetBaseUrl/$clean';
+    if (path == null) return '';
+    var url = path.trim();
+    if (url.isEmpty) return '';
+
+    if (!url.startsWith('http://') && !url.startsWith('https://')) {
+      final clean = url.replaceFirst(RegExp(r'^/+'), '');
+      url = '$assetBaseUrl/$clean';
+    }
+
+    // Normalisasi double slash setelah domain (mis. domain.net//assets -> domain.net/assets)
+    url = url.replaceAllMapped(
+      RegExp(r'^(https?://)(.*)$'),
+      (m) => '${m.group(1)}${m.group(2)!.replaceAll(RegExp(r'/+'), '/')}',
+    );
+
+    return url;
   }
 }
