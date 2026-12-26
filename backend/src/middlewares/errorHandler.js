@@ -8,21 +8,43 @@ export function notFoundHandler(_req, res) {
   });
 }
 
-export function errorHandler(err, _req, res, _next) {
-  if (err instanceof AnimeinError) {
-    const status = Number.isInteger(err.status) && err.status >= 400 && err.status < 600
-      ? err.status
-      : 502;
+export function errorHandler(err, req, res, _next) {
+  const isAnimeinError =
+    err instanceof AnimeinError || err?.name === 'AnimeinError';
+
+  if (isAnimeinError) {
+    const status =
+      Number.isInteger(err.status) && err.status >= 400 && err.status < 600
+        ? err.status
+        : 502;
+
+    console.error('[ANIMEIN_ERROR]', {
+      method: req.method,
+      path: req.originalUrl || req.url,
+      status,
+      code: err.code || 'UPSTREAM_ERROR',
+      message: err.message,
+    });
+
     return res.status(status).json({
       ok: false,
-      code: err.code || 'UPSTREAM_ERROR',
-      message: err.message || 'Gagal menghubungi sumber data.',
+      code: err.code,
+      message: err.message,
     });
   }
 
+  console.error('[INTERNAL_ERROR]', {
+    method: req.method,
+    path: req.originalUrl || req.url,
+    name: err?.name,
+    code: err?.code,
+    message: err?.message,
+    stack: err?.stack,
+  });
+
   return res.status(500).json({
     ok: false,
-    code: 'INTERNAL_ERROR',
-    message: 'Terjadi kesalahan internal server.',
+    code: err?.code || 'INTERNAL_ERROR',
+    message: err?.message || 'Terjadi kesalahan internal server.',
   });
 }
