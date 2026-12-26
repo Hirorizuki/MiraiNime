@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
 import '../auth/auth_controller.dart';
+import '../home/home_page.dart';
+import '../search/search_page.dart';
+import '../library/library_page.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -18,9 +21,9 @@ class _MainShellState extends State<MainShell> {
     final user = _auth.currentUser;
 
     final pages = [
-      const _PlaceholderTab(title: 'Home', subtitle: 'Siap diisi di Fase 5.'),
-      const _PlaceholderTab(title: 'Search', subtitle: 'Siap diisi di Fase 5.'),
-      const _PlaceholderTab(title: 'Library', subtitle: 'Watchlist, History & Favorite.'),
+      const HomePage(),
+      const SearchPage(),
+      const LibraryPage(),
       Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -50,27 +53,6 @@ class _MainShellState extends State<MainShell> {
           BottomNavigationBarItem(icon: Icon(Icons.search_rounded), label: 'Search'),
           BottomNavigationBarItem(icon: Icon(Icons.video_library_rounded), label: 'Library'),
           BottomNavigationBarItem(icon: Icon(Icons.person_rounded), label: 'Profile'),
-        ],
-      ),
-    );
-  }
-}
-
-class _PlaceholderTab extends StatelessWidget {
-  final String title;
-  final String subtitle;
-
-  const _PlaceholderTab({required this.title, required this.subtitle});
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(title, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 6),
-          Text(subtitle, style: const TextStyle(color: AppColors.textSecondary)),
         ],
       ),
     );
