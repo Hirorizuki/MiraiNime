@@ -49,6 +49,22 @@ jobs:
             sed -i 's|</activity>|            <intent-filter>\n                <action android:name="android.intent.action.VIEW" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <category android:name="android.intent.category.BROWSABLE" />\n                <data android:scheme="io.supabase.mirainime" android:host="login-callback" />\n            </intent-filter>\n        </activity>|' "$MANIFEST"
           fi
 
+      - name: Auto-fix truncated Dart generics
+        run: |
+          sed -i 's/Future<List>>/Future<List>>/g' \
+            lib/features/library/library_page.dart \
+            lib/core/services/user_library_service.dart
+          sed -i 's/FutureBuilder<List>>/FutureBuilder<List>>/g' \
+            lib/features/library/library_page.dart
+          sed -i 's/FutureBuilder <List>>/FutureBuilder<List>>/g' \
+            lib/features/library/library_page.dart
+          sed -i 's/Future>/Future>/g' \
+            lib/core/services/anime_repository.dart \
+            lib/core/services/user_library_service.dart
+          sed -i 's/List>/List>/g' \
+            lib/core/services/user_library_service.dart \
+            lib/features/player/player_page.dart
+
       - name: Create .env from GitHub Secrets
         run: |
           if [ -z "${{ secrets.API_BASE_URL }}" ] || [ -z "${{ secrets.SUPABASE_URL }}" ] || [ -z "${{ secrets.SUPABASE_ANON_KEY }}" ]; then
