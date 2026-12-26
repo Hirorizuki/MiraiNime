@@ -60,7 +60,9 @@ class _LibraryGrid extends StatelessWidget {
         }
         final items = snap.data ?? [];
         if (items.isEmpty) {
-          return const Center(child: Text('Belum ada data.', style: TextStyle(color: AppColors.textSecondary)));
+          return const Center(
+            child: Text('Belum ada data.', style: TextStyle(color: AppColors.textSecondary)),
+          );
         }
         return GridView.builder(
           padding: const EdgeInsets.all(16),
