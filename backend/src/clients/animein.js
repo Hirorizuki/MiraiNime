@@ -20,6 +20,16 @@ export function setTimeoutMs(ms) {
   return CONFIG.timeout;
 }
 
+// Kompatibilitas untuk authService.js lama (scraper baru tidak butuh guest token)
+export async function guestInfo() {
+  return {
+    token: 'proxy-mode',
+    guest_token: 'proxy-mode',
+    access_token: 'proxy-mode',
+    expires_in: 86400,
+  };
+}
+
 export class AnimeinError extends Error {
   constructor(code, message, status = null, data = null) {
     super(message || code || 'AnimeinError');
@@ -231,6 +241,7 @@ export const episodeList = episodes;
 
 export default {
   setTimeoutMs,
+  guestInfo,
   AnimeinError,
   home,
   search,
