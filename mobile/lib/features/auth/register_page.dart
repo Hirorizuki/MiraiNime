@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/theme/app_theme.dart';
@@ -17,8 +18,19 @@ class _RegisterPageState extends State<RegisterPage> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmController = TextEditingController();
+  StreamSubscription<AuthState>? _authSub;
   bool _obscure = true;
   bool _loading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _authSub = _auth.authStateChanges.listen((data) {
+      if (data.session != null && mounted) {
+        Navigator.popUntil(context, (route) => route.isFirst);
+      }
+    });
+  }
 
   Future<void> _handleRegister() async {
     final name = _nameController.text.trim();
@@ -82,6 +94,7 @@ class _RegisterPageState extends State<RegisterPage> {
 
   @override
   void dispose() {
+    _authSub?.cancel();
     _nameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
