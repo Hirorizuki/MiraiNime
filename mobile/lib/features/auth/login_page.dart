@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/theme/app_theme.dart';
@@ -16,8 +17,19 @@ class _LoginPageState extends State<LoginPage> {
   final _auth = AuthController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  StreamSubscription<AuthState>? _authSub;
   bool _obscure = true;
   bool _loading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _authSub = _auth.authStateChanges.listen((data) {
+      if (data.session != null && mounted) {
+        Navigator.popUntil(context, (route) => route.isFirst);
+      }
+    });
+  }
 
   Future<void> _handleLogin() async {
     final email = _emailController.text.trim();
@@ -30,7 +42,6 @@ class _LoginPageState extends State<LoginPage> {
     setState(() => _loading = true);
     try {
       await _auth.signInWithEmail(email: email, password: password);
-      if (mounted) Navigator.popUntil(context, (route) => route.isFirst);
     } on AuthException catch (e) {
       _showMessage(e.message);
     } catch (_) {
@@ -60,6 +71,7 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   void dispose() {
+    _authSub?.cancel();
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
