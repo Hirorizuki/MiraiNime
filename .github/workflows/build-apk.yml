@@ -34,6 +34,22 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Generate Android project if missing
+        run: |
+          if [ ! -d "android" ]; then
+            flutter create . --platforms=android --org com.mirainime --project-name mirainime
+          fi
+
+      - name: Configure Android permissions & deep link
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if ! grep -q "android.permission.INTERNET" "$MANIFEST"; then
+            sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' "$MANIFEST"
+          fi
+          if ! grep -q "io.supabase.mirainime" "$MANIFEST"; then
+            sed -i 's|</activity>|            <intent-filter>\n                <action android:name="android.intent.action.VIEW" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <category android:name="android.intent.category.BROWSABLE" />\n                <data android:scheme="io.supabase.mirainime" android:host="login-callback" />\n            </intent-filter>\n        </activity>|' "$MANIFEST"
+          fi
+
       - name: Create .env from GitHub Secrets
         run: |
           cat <<EOF > .env
