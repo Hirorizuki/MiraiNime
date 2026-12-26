@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class AppConfig {
@@ -8,7 +9,9 @@ class AppConfig {
 
   static String get supabaseAnonKey => dotenv.env['SUPABASE_ANON_KEY'] ?? '';
 
-  static const String authRedirectUrl = 'io.supabase.mirainime://login-callback/';
+  static String get authRedirectUrl => kIsWeb
+      ? '${Uri.base.origin}/'
+      : 'io.supabase.mirainime://login-callback/';
 
   static const String assetBaseUrl = 'https://xyz-api.animein.net';
 
