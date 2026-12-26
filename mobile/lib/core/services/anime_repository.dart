@@ -5,7 +5,7 @@ class AnimeRepository {
 
   AnimeRepository({ApiClient? api}) : _api = api ?? ApiClient();
 
-  Future> getHome({int limit = 10, bool forceRefresh = false}) async {
+  Future<Map<String, dynamic>> getHome({int limit = 10, bool forceRefresh = false}) async {
     final data = await _api.get(
       '/api/home',
       query: {'limit': limit, 'day': 'RANDOM'},
@@ -60,7 +60,7 @@ class AnimeRepository {
     return List<dynamic>.from(data as List);
   }
 
-  Future> getMovieDetail(String id, {bool forceRefresh = false}) async {
+  Future<Map<String, dynamic>> getMovieDetail(String id, {bool forceRefresh = false}) async {
     final data = await _api.get(
       '/api/movie/$id',
       cacheTtl: const Duration(minutes: 30),
@@ -79,7 +79,7 @@ class AnimeRepository {
     return List<dynamic>.from(data as List);
   }
 
-  Future> getStream(String episodeId) async {
+  Future<Map<String, dynamic>> getStream(String episodeId) async {
     final data = await _api.get('/api/stream/$episodeId');
     return Map<String, dynamic>.from(data as Map);
   }
