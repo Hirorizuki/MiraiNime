@@ -51,6 +51,10 @@ jobs:
 
       - name: Create .env from GitHub Secrets
         run: |
+          if [ -z "${{ secrets.API_BASE_URL }}" ] || [ -z "${{ secrets.SUPABASE_URL }}" ] || [ -z "${{ secrets.SUPABASE_ANON_KEY }}" ]; then
+            echo "ERROR: Salah satu GitHub Secret (API_BASE_URL / SUPABASE_URL / SUPABASE_ANON_KEY) kosong atau salah nama!"
+            exit 1
+          fi
           cat <<EOF > .env
           API_BASE_URL=${{ secrets.API_BASE_URL }}
           SUPABASE_URL=${{ secrets.SUPABASE_URL }}
