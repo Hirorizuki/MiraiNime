@@ -15,6 +15,12 @@ class AppConfig {
 
   static const String assetBaseUrl = 'https://xyz-api.animein.net';
 
+  static bool isBlockedCdnHost(String url) {
+    final uri = Uri.tryParse(url);
+    if (uri == null) return false;
+    return uri.host.toLowerCase() == 'xyz-api.animein.net';
+  }
+
   static String resolveAssetUrl(String? path) {
     if (path == null) return '';
     var url = path.trim();
@@ -25,7 +31,6 @@ class AppConfig {
       url = '$assetBaseUrl/$clean';
     }
 
-    // Normalisasi double slash setelah domain (mis. domain.net//assets -> domain.net/assets)
     url = url.replaceAllMapped(
       RegExp(r'^(https?://)(.*)$'),
       (m) => '${m.group(1)}${m.group(2)!.replaceAll(RegExp(r'/+'), '/')}',
