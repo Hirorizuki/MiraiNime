@@ -36,11 +36,19 @@ class AnimeCard extends StatelessWidget {
                     ? Container(color: AppColors.surfaceElevated)
                     : CachedNetworkImage(
                         imageUrl: imageUrl,
+                        httpHeaders: const {
+                          'User-Agent':
+                              'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36',
+                        },
                         fit: BoxFit.cover,
-                        placeholder: (_, __) => Container(color: AppColors.surfaceElevated),
+                        placeholder: (_, __) =>
+                            Container(color: AppColors.surfaceElevated),
                         errorWidget: (_, __, ___) => Container(
                           color: AppColors.surfaceElevated,
-                          child: const Icon(Icons.broken_image_outlined, color: AppColors.textSecondary),
+                          child: const Icon(
+                            Icons.broken_image_outlined,
+                            color: AppColors.textSecondary,
+                          ),
                         ),
                       ),
               ),
@@ -48,7 +56,7 @@ class AnimeCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               title,
-              maxLines: 2,
+              maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
             ),
@@ -58,7 +66,10 @@ class AnimeCard extends StatelessWidget {
                 subtitle!,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: AppColors.textSecondary,
+                ),
               ),
             ],
           ],
