@@ -49,38 +49,6 @@ jobs:
             sed -i 's|</activity>|            <intent-filter>\n                <action android:name="android.intent.action.VIEW" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <category android:name="android.intent.category.BROWSABLE" />\n                <data android:scheme="io.supabase.mirainime" android:host="login-callback" />\n            </intent-filter>\n        </activity>|' "$MANIFEST"
           fi
 
-      - name: Auto-fix truncated Dart generics
-        run: |
-          python3 - <<'EOF'
-          import pathlib, re
-
-          targets = [
-              "lib/features/library/library_page.dart",
-              "lib/core/services/anime_repository.dart",
-              "lib/core/services/user_library_service.dart",
-              "lib/features/player/player_page.dart",
-          ]
-
-          for path_str in targets:
-              p = pathlib.Path(path_str)
-              if not p.exists():
-                  print(f"SKIP (tidak ditemukan): {path_str}")
-                  continue
-              text = p.read_text(encoding="utf-8")
-              orig = text
-
-              text = re.sub(r"FutureBuilder\s*<\s*List\s*>>", "FutureBuilder<List>>", text)
-              text = re.sub(r"Future\s*<\s*List\s*>>", "Future<List>>", text)
-              text = re.sub(r"Future\s*>", "Future>", text)
-              text = re.sub(r"\bList\s*>", "List>", text)
-
-              if text != orig:
-                  p.write_text(text, encoding="utf-8")
-                  print(f"FIXED: {path_str}")
-              else:
-                  print(f"NO CHANGE: {path_str}")
-          EOF
-
       - name: Create .env from GitHub Secrets
         run: |
           if [ -z "${{ secrets.API_BASE_URL }}" ] || [ -z "${{ secrets.SUPABASE_URL }}" ] || [ -z "${{ secrets.SUPABASE_ANON_KEY }}" ]; then
