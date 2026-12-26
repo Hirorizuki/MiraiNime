@@ -36,7 +36,7 @@ class _PlayerPageState extends State<PlayerPage> {
   final _library = UserLibraryService();
 
   VideoPlayerController? _controller;
-  List> _servers = [];
+  List<Map<String, dynamic>> _servers = [];
   String _currentQuality = '720p';
   double _speed = 1.0;
   bool _loading = true;
@@ -58,7 +58,7 @@ class _PlayerPageState extends State<PlayerPage> {
       final settings = await _library.getSettings();
       final preferred = settings['default_quality']?.toString() ?? '720p';
       final data = await _repo.getStream(widget.episodeId);
-      final list = List>.from(
+      final list = List<Map<String, dynamic>>.from(
         (data['server'] as List? ?? []).map((e) => Map<String, dynamic>.from(e as Map)),
       );
 
